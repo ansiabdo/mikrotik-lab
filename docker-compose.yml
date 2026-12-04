@@ -1,0 +1,147 @@
+services:
+  mikrotik-v6:
+    container_name: mikrotik-v6
+    build:
+      context: .
+      args:
+        ROUTEROS_IMAGE_TAG: "6.49.20"
+    image: mikrotik-routeros-10eth:6.49.20
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+      - /dev/kvm:/dev/kvm
+    environment:
+      - NUM_INTERFACES=10
+      - MAC_PREFIX=52:54:00:06:00
+      - QEMU_MEM=512
+      - QEMU_CPUS=2
+    volumes:
+      - mikrotik_v6_data:/routeros
+    ports:
+      - "2206:22"
+      - "8006:80"
+      - "8446:443"
+      - "8291:8291"
+      - "8728:8728"
+      - "8729:8729"
+    networks:
+      net01_mgmt:
+      net02_eth2:
+      net03_eth3:
+      net04_eth4:
+      net05_eth5:
+      net06_eth6:
+      net07_eth7:
+      net08_eth8:
+      net09_eth9:
+      net10_eth10:
+
+  mikrotik-v7:
+    container_name: mikrotik-v7
+    build:
+      context: .
+      args:
+        ROUTEROS_IMAGE_TAG: "7"
+    image: mikrotik-routeros-10eth:7
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+      - /dev/kvm:/dev/kvm
+    environment:
+      - NUM_INTERFACES=10
+      - MAC_PREFIX=52:54:00:07:00
+      - QEMU_MEM=512
+      - QEMU_CPUS=2
+    volumes:
+      - mikrotik_v7_data:/routeros
+    ports:
+      - "2207:22"
+      - "8007:80"
+      - "8447:443"
+      - "8292:8291"
+      - "8738:8728"
+      - "8739:8729"
+    networks:
+      net01_mgmt:
+      net02_eth2:
+      net03_eth3:
+      net04_eth4:
+      net05_eth5:
+      net06_eth6:
+      net07_eth7:
+      net08_eth8:
+      net09_eth9:
+      net10_eth10:
+
+networks:
+  net01_mgmt:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.1.0/24
+  net02_eth2:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.2.0/24
+  net03_eth3:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.3.0/24
+  net04_eth4:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.4.0/24
+  net05_eth5:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.5.0/24
+  net06_eth6:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.6.0/24
+  net07_eth7:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.7.0/24
+  net08_eth8:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.8.0/24
+  net09_eth9:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.9.0/24
+  net10_eth10:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+
+volumes:
+  mikrotik_v6_data:
+  mikrotik_v7_data:
